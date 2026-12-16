@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vizhaa: India L10n Program Planner</title>
+<meta name="description" content="Plan localization releases, linguist capacity and festival campaigns for India's languages. Created by Kavikuil Sarojini Elangovan.">
+<meta name="author" content="Kavikuil Sarojini Elangovan">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vizhaa.app/">
+<meta property="og:title" content="Vizhaa: India L10n Program Planner">
+<meta property="og:description" content="When India celebrates, your translation deadlines move. Plan releases, linguist capacity and campaign handoffs, language by language.">
+<meta property="og:image" content="https://vizhaa.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vizhaa.app/og-image.png">
+<link rel="canonical" href="https://vizhaa.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='21' y='35' width='14' height='14' rx='3.5' fill='%23f5a524'/%3E%3Crect x='39' y='35' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='57' y='35' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='75' y='35' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='93' y='35' width='14' height='14' rx='3.5' fill='%23f5a524'/%3E%3Crect x='21' y='53' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='39' y='53' width='14' height='14' rx='3.5' fill='%23f08a34'/%3E%3Crect x='57' y='53' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='75' y='53' width='14' height='14' rx='3.5' fill='%23f08a34'/%3E%3Crect x='93' y='53' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='21' y='71' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='39' y='71' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='57' y='71' width='14' height='14' rx='3.5' fill='%23e5484d'/%3E%3Crect x='75' y='71' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='93' y='71' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Tamil&family=Noto+Sans+Malayalam&family=Noto+Sans+Bengali&family=Noto+Sans+Gujarati&family=Noto+Sans+Telugu&family=Noto+Sans+Kannada&family=Noto+Naskh+Arabic&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm planning tool for localization PMs: answer first, detail on demand
+   IDEA a planner's desk: the calculator on top, the year wall-chart and the festival register below it
+   PICTURE the live plan: one big answer, then one row per language or asset with its own step bar
+   COLOUR white ground, indigo ink and band, vermilion = Off, marigold = Offices closed, pale marigold = Slower
+   TYPE Mukta throughout; Noto scripts for greetings and native dates
+   LAYOUT slim header; planner panel (inputs left, answer right, stacks under 860px); calendar; festival list; data */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1018);--ink:light-dark(#0f172a,#e6edf3);--soft:light-dark(#5b6576,#9aa7ba);--line:light-dark(#e4e8ef,#222c3c);--panel:light-dark(#f5f7fa,#111827);--band:#0b1220;--peak:#e5484d;--off:#f5a524;--trav:light-dark(#fbe5b4,#6b5417);--acc:light-dark(#2563eb,#79a8ff);--us:light-dark(#98a2b3,#5b6576);--prod:light-dark(#7c5cff,#a594ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding:clamp(22px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--off);outline-offset:2px}
+.nowrap{white-space:nowrap}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="logo" viewBox="0 0 86 50"><rect x="0" y="0" width="14" height="14" rx="3.5" fill="#f5a524"/><rect x="18" y="0" width="14" height="14" rx="3.5" fill="#1f2b44"/><rect x="36" y="0" width="14" height="14" rx="3.5" fill="#1f2b44"/><rect x="54" y="0" width="14" height="14" rx="3.5" fill="#1f2b44"/><rect x="72" y="0" width="14" height="14" rx="3.5" fill="#f5a524"/><rect x="0" y="18" width="14" height="14" rx="3.5" fill="#1f2b44"/><rect x="18" y="18" width="14" height="14" rx="3.5" fill="#f08a34"/><rect x="36" y="18" width="14" height="14" rx="3.5" fill="#1f2b44"/><rect x="54" y="18" width="14" height="14" rx="3.5" fill="#f08a34"/><rect x="72" y="18" width="14" height="14" rx="3.5" fill="#1f2b44"/><rect x="0" y="36" width="14" height="14" rx="3.5" fill="#1f2b44"/><rect x="18" y="36" width="14" height="14" rx="3.5" fill="#1f2b44"/><rect x="36" y="36" width="14" height="14" rx="3.5" fill="#e5484d"/><rect x="54" y="36" width="14" height="14" rx="3.5" fill="#1f2b44"/><rect x="72" y="36" width="14" height="14" rx="3.5" fill="#1f2b44"/></symbol>
+</defs></svg>
+
+<style>
+.top{position:relative;overflow:hidden;color:#e6edf3;padding:56px max(5vw,20px) 52px;background-color:#0b1220;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px}
+.top .wrap>div{min-width:0}
+@media(max-width:600px){.answer{overflow-x:auto}.t td.d,.arow .when{font-size:13px}.t th,.t td{padding-right:8px}.code pre{font-size:12px}.scripts{font-size:18px;gap:4px}}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:900px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.heatcard{padding:0}
+.heathead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font:500 12px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:#9fb0c8;margin-bottom:10px}
+.heathead .lg2{color:#7d8ca5;font-size:11px}
+.heat{position:relative;height:250px;border:1px solid #1c2740;border-radius:8px;background:#0d1526;overflow:hidden}
+.heat canvas{position:absolute;inset:0;width:100%;height:100%}
+.heatfoot{margin-top:8px;font:500 11px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:#5f6f88}
+@media(max-width:600px){.heat{height:200px}}
+.rcol{display:flex;flex-direction:column}
+.roundlogo{align-self:flex-end;width:128px;height:128px;margin:-40px 0 12px;border-radius:16px}
+@media(max-width:900px){.roundlogo{position:absolute;top:14px;right:max(5vw,20px);width:76px;height:76px;margin:0}}
+.brand b{font:600 26px/1 "IBM Plex Sans",sans-serif;color:#fff;letter-spacing:-.02em}
+.brand .ta{font:500 17px/1 "Noto Sans Tamil",sans-serif;color:#f5a524}
+.brand span{font:500 14px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:#8b9bb4}
+.top h1{font-size:clamp(34px,4.2vw,52px);line-height:1.06;color:#fff;font-weight:700;letter-spacing:-.025em}
+.top h1 em{font-style:normal;color:#79a8ff}
+.top p{font-size:18px;margin:16px 0 0;color:#b6c2d4;max-width:48ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.stats span{font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;color:#c9d4e5;border:1px solid #263249;border-radius:6px;padding:8px 10px;background:#0f182a}
+.stats b{color:#fff;font-weight:600}
+.proto{display:inline-block;margin-top:20px;font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;color:#f5a524;border:1px solid #5a4416;border-radius:6px;padding:7px 10px}
+.code{background:#0f182a;border:1px solid #263249;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.code .bar2{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #263249;font:500 12px/1 "IBM Plex Mono",monospace;color:#7d8ca5}
+.code .bar2 i{width:10px;height:10px;border-radius:50%;background:#263249;display:inline-block}
+.code .bar2 span{margin-left:8px}
+.code pre{margin:0;padding:16px 18px;font:13.5px/1.65 "IBM Plex Mono",ui-monospace,monospace;color:#c9d4e5;overflow-x:auto}
+.code .k{color:#79a8ff}.code .s{color:#a5e3b5}.code .n{color:#f5a524}.code .p3{color:#ff7b7f}.code .c{color:#5f6f88}
+.scripts{margin-top:14px;display:flex;justify-content:space-between;gap:6px;font:500 22px/1 "Noto Sans Tamil","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Gujarati","Noto Sans Telugu","Noto Sans Kannada","Noto Naskh Arabic","IBM Plex Sans",sans-serif;color:#4b5b78}
+.lg2{display:inline-flex;align-items:center;gap:6px}
+.lg2 i{width:10px;height:10px;border-radius:2px;display:inline-block;margin-left:8px}
+@media(max-width:600px){}
+.scripts span{flex:1;text-align:center;padding:8px 0;border:1px solid #1c2740;border-radius:8px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="brand"><b>vizhaa</b><span>/ 2027</span></div>
+      <h1>India L10n <em>Program</em> Planner</h1>
+      <p>When India celebrates, your translation deadlines move. Plan releases, linguist capacity and campaign handoffs, language by language.</p>
+      <div class="stats"><span><b>13</b> festival windows</span><span><b>11</b> languages</span><span><b>10</b> regions</span><span>BCP 47 · ISO 3166-2 · RFC 5545</span></div>
+      <span class="proto">PROTOTYPE · official 2027 government holiday lists</span>
+      <a class="byline" href="https://www.linkedin.com/in/kavikuilsarojinie/" target="_blank" rel="noopener"><span class="av">KS</span><span>Created by <b>Kavikuil Sarojini Elangovan</b><small>Localization Program Manager</small></span></a>
+    </div>
+    <div class="rcol">
+      <img class="roundlogo" src="vizhaa-logo.svg" width="128" height="128" alt="Vizhaa logo">
+      <div class="heatcard">
+        <div class="heathead"><span>2027 linguist availability</span><span class="lg2"><i style="background:#e5484d"></i>Off <i style="background:#f5a524"></i>Offices closed <i style="background:#9a7420"></i>Slower</span></div>
+        <div class="heat"><canvas id="heat" role="img" aria-label="Heatmap of 2027 festival days for each Indian language"></canvas></div>
+        <div class="heatfoot">11 languages × 365 days · official 2027 holiday lists</div>
+      </div>
+      <div class="scripts" aria-hidden="true"><span lang="ta">அ</span><span lang="ml">അ</span><span lang="bn">অ</span><span lang="gu">અ</span><span lang="te">అ</span><span lang="kn">ಅ</span><span lang="hi">अ</span><span lang="ur">ا</span></div>
+    </div>
+  </div>
+
+</header>
+
+<style>
+.planner{background:var(--panel);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:20px}
+.tab{border:0;background:none;padding:10px 16px;min-height:44px;cursor:pointer;font-size:17px;color:var(--soft);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--band)}
+.pane{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.pane[hidden]{display:none}
+@media(max-width:860px){.pane{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+input,select{border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);background:var(--bg);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--bg);flex-wrap:wrap}
+.seg label{padding:8px 14px;border-radius:8px;cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:15px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:var(--band);color:#fff}
+.seg label:has(input:focus-visible){outline:3px solid var(--off)}
+.lab{font-size:14px;color:var(--soft);margin-bottom:6px}
+.picks{display:flex;flex-wrap:wrap;gap:6px}
+.picks label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:15px;background:var(--bg)}
+.picks input{width:auto;min-height:0;margin:0;accent-color:var(--band)}
+.picks label:has(input:checked){border-color:var(--band);background:color-mix(in srgb,var(--band) 9%,var(--bg))}
+.picks small{color:var(--soft)}
+.assets{display:grid;gap:6px}
+.asset{display:grid;grid-template-columns:auto minmax(0,1fr) 5.5em;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.asset input[type=checkbox]{width:18px;height:18px;min-height:0;accent-color:var(--band)}
+.asset input[type=number]{min-height:36px;padding:5px 8px;text-align:right}
+.asset .u{font-size:13px;color:var(--soft);display:block;line-height:1.2}
+.asset:has(input:not(:checked)) .n{color:var(--soft)}
+.tog{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--soft)}
+.tog input{width:18px;height:18px;min-height:0;margin-top:2px;accent-color:var(--band)}
+.answer{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.big{font-size:clamp(28px,3.2vw,38px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.c3{color:var(--peak)}.c2{color:light-dark(#9a6400,var(--off))}.c1{color:light-dark(#87660f,#e9c766)}.c0{color:light-dark(#1c7a46,#6fd39a)}
+.lead{margin:6px 0 0}
+table.t{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.t th{text-align:left;font-weight:600;color:var(--soft);font-size:13px;padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
+.t td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.t td.d{font-weight:800;white-space:nowrap}
+.t small{color:var(--soft);display:block;line-height:1.25}
+.warn{margin-top:14px;border-left:4px solid var(--peak);padding:8px 12px;background:color-mix(in srgb,var(--peak) 7%,transparent);font-size:15px}
+.info{margin-top:12px;font-size:14px;color:var(--soft)}
+.bad{color:var(--peak)}.ok{color:light-dark(#1c7a46,#6fd39a)}
+.lang{margin-top:18px}
+.lang h3{font-size:19px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.arow{display:grid;grid-template-columns:minmax(0,11em) 6.5em minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.arow .nm{font-size:15px;line-height:1.2}
+.arow .nm small{display:block;color:var(--soft);font-size:13px}
+.arow .when{font-weight:800;white-space:nowrap;font-size:15px}
+.arow .det{grid-column:1/-1;font-size:13px;color:var(--soft);line-height:1.4}
+@media(max-width:560px){.arow{grid-template-columns:minmax(0,1fr) auto}.arow .bar{grid-column:1/-1}}
+.bar{position:relative;height:18px;background:var(--panel);border-radius:4px;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0}
+.bar .hol{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--peak) 35%,transparent) 0 3px,transparent 3px 6px)}
+.bar .wk{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.bar .s{top:3px;bottom:3px;border-radius:3px}
+.s.in{background:var(--acc)}.s.us{background:var(--us)}.s.prod{background:var(--prod)}
+.bar .lv{background:var(--off);width:2px}.bar .pk{background:var(--peak);width:3px}
+.brief h3{font-size:22px;margin-top:6px}
+.brief ul{margin:6px 0 0;padding-left:18px}
+.brief li{margin:3px 0}
+.vp{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}
+.vp.go{background:light-dark(#d9f2e3,#1d4a33);color:light-dark(#1c7a46,#8fe0b0)}.vp.caution{background:var(--off);color:#1b1838}.vp.move{background:var(--peak);color:#fff}
+.btn{background:var(--band);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn:disabled{opacity:.6;cursor:progress}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin-top:12px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:16px;height:10px;border-radius:2px;display:inline-block}
+</style>
+<section class="band planner">
+  <div class="wrap">
+    <div class="eyebrow">01 / plan</div>
+    <h2 class="ptitle">Plan your <em>India localization</em></h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="rel" aria-selected="true">Plan a release</button>
+      <button class="tab" role="tab" data-t="camp" aria-selected="false">Plan a festival campaign</button>
+      <button class="tab" role="tab" data-t="chk" aria-selected="false">Check a date</button>
+      <button class="tab" role="tab" data-t="ai" aria-selected="false" id="tabAI" hidden>Launch risk brief</button>
+    </div>
+
+    <div class="pane" id="pane-rel">
+      <div class="langrow"><div class="lab">Target languages <span>Pick one or more</span></div><div class="picks" id="plangs"></div></div>
+      <div class="form">
+        <div class="seg" role="radiogroup" aria-label="Which date do you know?">
+          <label><input type="radio" name="mode" id="mRel" checked>I know my release date</label>
+          <label><input type="radio" name="mode" id="mStart">I know my start date</label>
+        </div>
+        <div class="row2">
+          <label class="f"><span id="dlabel">Release date</span><input type="date" id="pdate" value="2027-11-01" min="2026-12-01" max="2027-12-31"></label>
+          <label class="f">Words per language<input type="number" id="pwords" value="20000" min="100" step="500" inputmode="numeric"></label>
+        </div>
+        <div class="row2">
+          <label class="f" id="earlyWrap">Earliest we can start<input type="date" id="pearly" min="2026-12-01" max="2027-12-31"></label>
+          <label class="f">Linguists per language<select id="pling"><option value="auto">Auto: fewest that fit</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        </div>
+        <details class="how"><summary>How this is calculated</summary>
+          <p>One linguist translates 2,000 words a day. Extra linguists split translation; one reviewer adds 30%. Off and Offices closed days count as zero, Slower days as half. Translation finishes the day before release.</p>
+          <label class="tog"><input type="checkbox" class="garba"> Count Navratri garba nights in Gujarat as slower days</label>
+        </details>
+      </div>
+      <div class="answer" id="pout" aria-live="polite"></div>
+    </div>
+
+    <div class="pane" id="pane-camp" hidden>
+      <div class="langrow"><label class="f cwinf">Festival<select id="cwin"></select></label><div class="lab">Languages <span>Only the languages that celebrate this festival</span></div><div class="picks" id="clangs"></div></div>
+      <div class="form">
+        <label class="f">Earliest we can brief<input type="date" id="cearly" min="2026-12-01" max="2027-12-31"></label>
+        <div><div class="lab">What's in the campaign? Set the quantity for each.</div><div class="assets" id="assets"></div></div>
+        <details class="how"><summary>How this is calculated</summary><p>Each step's days come from the quantity. If the brief date is too late, the app adds linguists (up to 4) to the steps that can be split. Reviews, approvals and studio time can't be split.</p></details>
+      </div>
+      <div class="answer" id="cout" aria-live="polite"></div>
+    </div>
+
+    <div class="pane" id="pane-chk" hidden>
+      <div class="form">
+        <p class="soft" style="margin:0">Thinking of launching or sending content on a certain day? See which festival windows it hits.</p>
+        <div class="row2">
+          <label class="f">Date<input type="date" id="kdate" min="2027-01-01" max="2027-12-31"></label>
+          <label class="f">Region<select id="kreg"></select></label>
+        </div>
+      </div>
+      <div class="answer" id="kout" aria-live="polite"></div>
+    </div>
+
+    <div class="pane" id="pane-ai" hidden>
+      <div class="langrow"><div class="lab">Languages <span>Pick one or more</span></div><div class="picks" id="ailangs"></div></div>
+      <div class="form">
+        <p class="soft" style="margin:0">Claude writes a one-page India risk brief for a launch, using only this planner's dates and calculations.</p>
+        <label class="f">What are you launching?<input type="text" id="aiwhat" value="New booking flow in the mobile app" maxlength="140"></label>
+        <div class="row2">
+          <label class="f">Launch date<input type="date" id="aidate" value="2027-10-28" min="2027-01-01" max="2027-12-31"></label>
+          <label class="f">Words per language<input type="number" id="aiwords" value="8000" min="100" step="500" inputmode="numeric"></label>
+        </div>
+        <div><button class="btn" id="aigo">Write the brief</button></div>
+        <p class="info" style="margin:0">Written by Claude from the planner's data. Check it before you share it.</p>
+      </div>
+      <div class="answer" id="aiout" aria-live="polite"><p class="soft">Pick a date and languages, then select Write the brief.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cal h2{font-size:clamp(22px,2.4vw,28px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+@media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.chip{flex:none}}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.chip small{opacity:.7;margin-left:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin:10px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:10px;border-radius:2px;display:inline-block}
+.l3{background:var(--peak)}.l2{background:var(--off)}.l1{background:var(--trav)}.l0{background:transparent;border:1px dashed var(--soft)}
+.scroll{overflow-x:auto}
+.grid{min-width:720px}
+.gr{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center}
+.gr+.gr{border-top:1px solid var(--line)}
+.gn{font-size:14px;line-height:1.2;padding:5px 10px 5px 0;background:none;border:0;text-align:left;cursor:pointer}
+.gn.off{color:var(--soft);opacity:.5}
+.track{position:relative;height:26px}
+.months{position:relative;height:20px;color:var(--soft);font-size:13px}
+.months span{position:absolute;top:0}
+.ml{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.seg2{position:absolute;top:6px;height:14px;border-radius:2px;min-width:4px}
+.sale{position:absolute;top:4px;height:18px;border:1px dashed var(--acc);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--acc) 18%,transparent) 0 5px,transparent 5px 9px);border-radius:3px}
+.list{margin-top:26px;border-top:1px solid var(--line)}
+.list details{border-bottom:1px solid var(--line)}
+.list summary{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) 7em minmax(0,1.2fr) 18px;gap:12px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}
+.list summary::-webkit-details-marker{display:none}
+.list summary::after{content:'+';font-size:20px;color:var(--soft);text-align:center}
+.list details[open] summary::after{content:'−'}
+.list .hd{font-size:13px;color:var(--soft);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) 7em minmax(0,1.2fr) 18px;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.list summary{grid-template-columns:minmax(0,1fr) auto 18px;grid-template-areas:'fn pl x' 'dt dt dt' 'lg lg lg';gap:4px 10px}.list summary .fn{grid-area:fn}.list summary .pl{grid-area:pl}.list summary::after{grid-area:x}.list summary .dt{grid-area:dt;font-size:14px}.list summary .lg{grid-area:lg}.list .hd{display:none}}
+.fn{font-weight:600;font-size:17px;line-height:1.2}
+.fn small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.l3{color:#fff}.pill.l2,.pill.l1{color:#1b1838}.pill.l0{color:var(--soft)}
+.body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;padding:4px 0 18px;font-size:15px}
+@media(max-width:700px){.body{grid-template-columns:minmax(0,1fr)}}
+.body h4{font-size:13px;color:var(--soft);font-weight:600;margin:10px 0 4px}
+.body h4:first-child{margin-top:0}
+.lay{list-style:none;margin:0;padding:0}
+.lay li{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:8px;padding:3px 0;align-items:baseline}
+.lay .w{color:var(--soft);font-size:14px}
+.greet{font-size:18px;font-family:"Noto Sans Tamil","Noto Sans Malayalam","Noto Sans Bengali","Noto Sans Gujarati","Noto Sans Telugu","Noto Sans Kannada","Noto Naskh Arabic","IBM Plex Sans",sans-serif}
+.greet small{font-family:"IBM Plex Sans",sans-serif;color:var(--soft);font-size:13px;margin-inline-start:6px}
+.linky{background:none;border:0;padding:0;color:var(--acc);cursor:pointer;text-decoration:underline;font-size:15px;min-height:32px}
+</style>
+<section class="band cal">
+  <div class="wrap">
+    <div class="eyebrow">02 / calendar</div>
+    <h2 id="caltitle">The 2027 <em>festival calendar</em></h2>
+    <div class="chips" id="chips" role="group" aria-label="Region"></div>
+    <div class="soft" id="rinfo" style="font-size:14px"></div>
+    <div class="legend">
+      <span><i class="sw l3"></i>Off: most people celebrating</span>
+      <span><i class="sw l2"></i>Offices closed: govt, banks, some companies</span>
+      <span><i class="sw l1"></i>Slower: travel home, half speed</span>
+      <span><i class="sw" style="border:1px dashed var(--acc)"></i>Festive sale season (typical, verify yearly)</span>
+    </div>
+    <div class="scroll"><div class="grid" id="grid"></div></div>
+    <div class="list" id="flist"></div>
+  </div>
+</section>
+
+<style>
+.data{background:var(--panel);border-top:1px solid var(--line)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.data h2{font-size:22px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{background:var(--band);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.msg{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:6px}
+.data ul{padding-left:18px;font-size:15px;margin:8px 0}
+.data li{margin:4px 0}
+.data a{color:var(--acc);overflow-wrap:anywhere}
+textarea{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:8px}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+</style>
+<section class="band data">
+  <div class="wrap dgrid">
+    <div>
+      <div class="eyebrow">03 / export</div>
+      <h2>Take it <em>with you</em></h2>
+      <p style="margin:6px 0 0">Calendar file (.ics) for <b id="exreg">all regions</b>, one all-day event per layer, for Google Calendar or Outlook. Or the full dataset with sources.</p>
+      <div class="btns">
+        <button class="btn" id="dlics">Download .ics</button>
+        <button class="btn ghost" id="cpics">Copy .ics text</button>
+        <button class="btn ghost" id="dljson">Download dataset (.json)</button>
+      </div>
+      <p class="msg" id="exmsg" aria-live="polite"></p>
+      <textarea id="icsbox" hidden readonly aria-label="iCalendar text"></textarea>
+      <h2 style="margin-top:34px">How it <em>works</em></h2>
+      <ul>
+        <li><b>Holidays as locale data:</b> ISO 3166-2 regions, BCP 47 languages. Dates differ by region: Diwali is Oct 28 in Tamil Nadu and Kerala, Oct 29 elsewhere; Vijayadasami is Oct 10 in Kerala.</li>
+        <li><b>Native calendars:</b> Saka dates are computed in your browser with the ICU/CLDR <code>indian</code> calendar and match the gazettes. CLDR has calendars but no holiday data.</li>
+        <li><b>Official dates only:</b> no lunar maths. Navratri's start (Sep 30) is the one unofficial date. Moon-dependent dates can move a day.</li>
+        <li><b>Rates are defaults:</b> throughput and lead times are typical starting points. Your vendors' numbers may differ.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow">04 / sources</div>
+      <h2>Official <em>sources</em></h2>
+      <p class="soft" style="margin:6px 0 0;font-size:14px">Last verified Dec 5, 2026</p>
+      <ul id="srcs"></ul>
+    </div>
+  </div>
+</section>
+<section class="band about">
+  <div class="wrap agrid">
+    <div>
+      <div class="eyebrow">05 / creator</div>
+      <h2>Made by <em>Kavikuil</em></h2>
+    </div>
+    <div>
+      <p class="alead">I'm Kavikuil Sarojini Elangovan, a Localization Program Manager in San Francisco. I've worked on localization at Meta (i18n) and Apple (iOS), and I contribute to Unicode CLDR.</p>
+      <p>I grew up in Chennai and speak Tamil, Hindi and English. I built Vizhaa because India isn't one market. Pongal, Onam, Durga Puja and Diwali land on different days for different languages, and release plans that treat India as a single calendar keep missing that.</p>
+      <p>If you plan localization for India, I'd love your feedback.</p>
+      <div class="btns"><a class="btn" href="https://www.linkedin.com/in/kavikuilsarojinie/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap fgrid">
+  <div><b>Vizhaa</b> · India L10n Program Planner · prototype<br>© 2026 <a href="https://www.linkedin.com/in/kavikuilsarojinie/" target="_blank" rel="noopener">Kavikuil Sarojini Elangovan</a>. All rights reserved.</div>
+  <div>Holiday dataset licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: reuse it freely with credit to Kavikuil Sarojini Elangovan / vizhaa.app. Dates from Government of India and state notifications. Check official lists before making commitments.</div>
+</div></footer>
+
+<style>
+/* Restyle: technical. IBM Plex Sans + Plex Mono, cobalt accent */
+h1,h2,h3,.big,.fn{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.mono,.t td.d,.arow .when,.t small,.picks small,.chip small,.months,.lg,.dt,.stack-code{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.t td.d,.arow .when{font-weight:600;font-size:15px}
+.big{font-weight:700}
+.tab[aria-selected=true]{border-color:var(--acc)}
+.seg label:has(input:checked),.chip[aria-pressed=true]{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+.picks label:has(input:checked){border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 8%,var(--bg))!important}
+.btn{background:var(--acc)!important}
+.btn.ghost{background:transparent!important}
+.pill,.pill.l3,.pill.l2,.pill.l1{border-radius:6px}
+.answer{border-radius:12px!important}
+.how summary{color:var(--acc)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,20px)}
+.wrap{max-width:1160px}
+.planner{background:var(--panel)}
+.tabs{gap:8px;margin-bottom:32px}
+.tab{font-size:18px;padding:12px 18px}
+.pane{gap:44px}
+.form{gap:24px}
+.row2{gap:18px}
+label.f{font-size:15px;gap:6px}
+input,select{padding:11px 12px;min-height:48px;border-radius:10px}
+.lab{font-size:15px;margin-bottom:10px}
+.picks{gap:10px}
+.picks label{padding:8px 16px;min-height:44px;font-size:16px}
+.picks label:has(input:checked){border-color:var(--band);background:color-mix(in srgb,var(--band) 10%,var(--bg))}
+.seg label{padding:10px 18px;font-size:16px;min-height:44px}
+.seg label:has(input:checked){background:var(--band)}
+.assets{gap:10px}
+.asset{padding:10px 14px;border-radius:12px;gap:14px}
+.asset .u{font-size:14px;margin-top:2px}
+.answer{padding:30px;border-radius:18px;box-shadow:0 1px 0 var(--line)}
+.big{font-size:clamp(32px,3.6vw,44px);line-height:1.1}
+.lead{margin-top:10px;font-size:17px}
+table.t{font-size:16px;margin-top:22px}
+.t th{font-size:14px;padding:8px 14px 8px 0}
+.t td{padding:14px 14px 14px 0}
+.t small{font-size:14px;margin-top:2px}
+.warn{margin-top:20px;padding:12px 16px;border-radius:0 10px 10px 0}
+.info{font-size:15px;margin-top:16px}
+.how summary{cursor:pointer;color:var(--acc);font-size:15px;font-weight:600;min-height:32px;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:'+ '}
+.how[open] summary::before{content:'− '}
+.how p{font-size:15px;color:var(--soft);margin:8px 0 12px}
+.tog{font-size:15px}
+.lang{margin-top:30px}
+.lang h3{font-size:24px;margin-bottom:6px}
+.arow{padding:16px 0;gap:8px 16px}
+.arow .nm{font-size:16px}
+.arow .nm small,.arow .det{font-size:14px}
+.arow .when{font-size:16px}
+.bar{height:20px;border-radius:6px}
+.key{font-size:14px;gap:8px 20px;margin-top:18px}
+.cal h2{font-size:clamp(28px,3vw,36px)}
+.chips{gap:10px;margin:20px 0 10px}
+.chip{padding:8px 16px;min-height:44px;font-size:16px}
+.chip[aria-pressed=true]{background:var(--band);border-color:var(--band)}
+#rinfo{font-size:15px!important}
+.legend{font-size:15px;gap:10px 24px;margin:18px 0 14px}
+.gr{grid-template-columns:190px minmax(0,1fr)}
+.gn{font-size:15px;padding:8px 12px 8px 0}
+.track{height:32px}
+.seg2{top:8px;height:16px;border-radius:4px}
+.sale{top:6px;height:20px}
+.months{font-size:14px;height:24px}
+.list{margin-top:40px}
+.list summary,.list .hd{gap:16px}
+.list summary{padding:20px 0}
+.list .hd{font-size:14px;padding:10px 0}
+.fn{font-size:19px;line-height:1.25}
+.fn small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:14px;margin-top:4px}
+.ico{grid-row:span 2;width:36px;height:36px;overflow:visible;margin-top:-2px}
+.pill{font-size:14px;padding:3px 12px}
+.body{gap:32px;padding:8px 0 28px;font-size:16px}
+.body h4{font-size:14px;margin:18px 0 6px}
+.lay li{padding:6px 0;grid-template-columns:8.6em minmax(0,1fr);gap:12px}
+.lay .w{font-size:15px}
+.greet{font-size:20px;line-height:1.6}
+.dgrid{gap:48px}
+.data h2{font-size:28px}
+.data ul{font-size:16px}
+.data li{margin:8px 0}
+.btn{border-radius:10px;padding:12px 20px;min-height:48px}
+footer{padding:28px max(5vw,20px);font-size:15px}
+@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{flex:none;font-size:16px;padding:10px 12px}.seg{display:flex}.seg label{flex:1;justify-content:center;text-align:center}.answer{padding:20px}.pane{gap:28px}.top h1{font-size:32px}.fn{font-size:20px}}
+
+/* ---- v-next: open start, wide language rows, section titles ---- */
+.pane > .langrow{grid-column:1/-1;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px 26px 26px}
+.langrow .lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:16px;font-weight:600;color:var(--ink)}
+.langrow .lab span{font:400 13px/1.3 "IBM Plex Mono",ui-monospace,monospace;color:var(--soft)}
+.langrow .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 18px}
+.langrow .picks label{display:flex;width:100%;justify-content:flex-start;border-radius:12px;padding:12px 16px;min-height:56px;line-height:1.25}
+.langrow .picks label{gap:12px}
+.langrow .picks label small{display:block;font-size:12px;margin-top:3px}
+.langrow .cwinf{max-width:360px;margin-bottom:22px}
+.empty .big{color:var(--ink)}
+.empty .lead{max-width:46ch}
+.eyebrow{font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--acc);border-radius:2px}
+.cal h2,.data h2,.ptitle{font-family:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif!important;font-weight:700;letter-spacing:-.035em}
+.cal h2{font-size:clamp(32px,3.6vw,46px)!important;margin-bottom:22px}
+.data h2{font-size:clamp(26px,2.6vw,32px)!important}
+.cal h2 em,.data h2 em,.ptitle em{font-style:normal;color:var(--acc);background:linear-gradient(transparent 72%,color-mix(in srgb,var(--acc) 16%,transparent) 72%)}
+.ptitle{font-size:clamp(32px,3.6vw,46px)!important;margin-bottom:26px;line-height:1.08}
+.langrow .picks input{flex:none}
+@media(max-width:600px){.pane > .langrow{padding:18px}.langrow .picks{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}
+
+.byline{display:inline-flex;align-items:center;gap:12px;margin-top:22px;color:#c9d6ea;text-decoration:none;padding:8px 16px 8px 8px;border:1px solid #263249;border-radius:999px;background:rgba(255,255,255,.03);font-size:14px;line-height:1.25}
+.byline:hover{border-color:#79a8ff;color:#fff}
+.byline .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#2563eb;color:#fff;font:600 13px/1 "IBM Plex Mono",ui-monospace,monospace;flex:none}
+.byline b{color:#fff;font-weight:600}
+.byline small{display:block;font:400 12px/1.3 "IBM Plex Mono",ui-monospace,monospace;color:#8b9bb5;margin-top:2px}
+.top .proto{display:table}
+.about .agrid{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:28px 64px;align-items:start}
+.about h2{font-family:"Space Grotesk","IBM Plex Sans",system-ui,sans-serif!important;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,3.2vw,42px)!important;margin:0}
+.about h2 em{font-style:normal;color:var(--acc);background:linear-gradient(transparent 72%,color-mix(in srgb,var(--acc) 16%,transparent) 72%)}
+.about p{max-width:62ch;margin:0 0 14px}
+.about .alead{font-size:19px;color:var(--ink);font-weight:500}
+.about .btn{text-decoration:none;display:inline-flex;align-items:center}
+.fgrid{display:grid;grid-template-columns:1fr 1.4fr;gap:14px 48px;line-height:1.6}
+.fgrid a{color:inherit}
+@media(max-width:760px){.about .agrid,.fgrid{grid-template-columns:1fr}}
+</style>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script>
+{
+const D = window.IFP_DATA, I = window.IFP;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const R = Object.fromEntries(D.REGIONS.map(r => [r.id, r]));
+const Y0 = I.day('2027-01-01'), YN = 365;
+const pct = n => ((n - Y0) / YN * 100).toFixed(3) + '%';
+const dt = n => new Date(n * 864e5);
+const fmt = (n, o = { weekday: 'short', month: 'short', day: 'numeric' }) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...o }).format(dt(n));
+const fmtY = n => fmt(n, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+const md = n => fmt(n, { month: 'short', day: 'numeric' });
+const span = (a, b) => a === b ? fmt(a) : `${fmt(a)} to ${fmt(b)}`;
+let saka = null; try { saka = new Intl.DateTimeFormat('en-IN-u-ca-indian', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+const local = (n, lang) => { try { return new Intl.DateTimeFormat(lang, { timeZone: 'UTC', dateStyle: 'full' }).format(dt(n)); } catch (e) { return ''; } };
+const t0 = new Date(), today = `${t0.getFullYear()}-${String(t0.getMonth() + 1).padStart(2, '0')}-${String(t0.getDate()).padStart(2, '0')}`;
+const lname = rid => esc(R[rid].langName.split(',')[0]);
+const lcell = rid => `${lname(rid)} <small>${esc(R[rid].lang)} · ${esc(R[rid].name)}</small>`;
+const causes = lost => [...new Set(lost.map(x => x.why.split(':')[0]))].join(', ');
+let region = 'ALL';
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+  document.querySelectorAll('.pane').forEach(p => { p.hidden = p.id !== 'pane-' + t.dataset.t; });
+}));
+
+// Garba switch (shared)
+document.querySelectorAll('.garba').forEach(g => g.addEventListener('change', () => { I.setOpt('garba', g.checked); refresh(); }));
+
+/* ---------- Plan a release ---------- */
+$('pearly').value = today < '2027-01-01' ? today : '2027-01-01';
+const PDEF = [];
+$('plangs').innerHTML = D.REGIONS.map(r => `<label><input type="checkbox" value="${r.id}"${PDEF.includes(r.id) ? ' checked' : ''}><span>${esc(r.langName.split(',')[0])}<small>${esc(r.name)}</small></span></label>`).join('');
+const nextWork = n => { n++; while (I.isWeekend(n)) n++; return n; };
+function hitText(c) { return c.hits.sort((a, b) => b.lv - a.lv).map(h => `<b>${esc(R[h.rid].name)}</b>: ${esc(h.win.name)}, ${esc(h.note)} (${esc(I.LNAME[h.lv])})`).join('<br>'); }
+function plan() {
+  const rel = $('mRel').checked; $('dlabel').textContent = rel ? 'Release date' : 'Start date';
+  $('earlyWrap').hidden = !rel;
+  const autoOpt = $('pling').querySelector('option[value=auto]'); autoOpt.disabled = !rel; if (!rel && $('pling').value === 'auto') $('pling').value = '1';
+  const v = $('pdate').value, w = Math.max(100, Number($('pwords').value) || 0), lsel = $('pling').value;
+  const ids = [...document.querySelectorAll('#plangs input:checked')].map(i => i.value);
+  if (!v || !ids.length) { $('pout').innerHTML = !v ? '<p class="soft">Pick a date.</p>' : '<div class="empty"><div class="big">Pick your target languages</div><p class="lead">Choose one or more languages above. You\'ll see when each one needs to start, and which festivals push the work back.</p></div>'; return; }
+  const impact = (extra, lost) => extra ? `<span class="bad">+${extra} working day${extra > 1 ? 's' : ''}</span><small>${esc(causes(lost))}</small>` : '<span class="ok">No festival impact</span>';
+  if (rel) {
+    const R0 = I.day(v), early = $('pearly').value || today;
+    const rows = ids.map(rid => ({ rid, ...(lsel === 'auto' ? I.backwardAuto(rid, v, w, early) : { ...I.backward(rid, v, w, Number(lsel)), ok: I.backward(rid, v, w, Number(lsel)).start >= I.day(early) }) })).sort((a, b) => a.start - b.start);
+    const first = rows[0], c = I.check(R0, ids), late = rows.filter(r => !r.ok);
+    const head = late.length ? `<div class="big c3">Not possible as planned</div><p class="lead">${late.map(r => lname(r.rid)).join(', ')} can't finish by ${esc(fmtY(R0))} starting ${esc(md(I.day(early)))}${lsel === 'auto' ? ', even with 6 linguists' : ` with ${lsel} linguist${lsel > 1 ? 's' : ''}`}. Move the release, cut scope or add linguists.</p>`
+      : `<div class="big ${first.extra ? 'c3' : 'c0'}">Start by ${esc(fmtY(first.start))}</div><p class="lead">to have all ${ids.length} language${ids.length > 1 ? 's' : ''} ready for a ${esc(fmtY(R0))} release.</p>`;
+    $('pout').innerHTML = head + `<table class="t"><thead><tr><th>Language</th><th>Start by</th><th>Linguists</th><th>Festival impact</th></tr></thead><tbody>${rows.map(r =>
+      `<tr><td>${lcell(r.rid)}</td><td class="d ${r.ok ? '' : 'bad'}">${esc(fmt(r.start))}</td><td>${r.effort.ling}<small>${r.effort.t} + ${r.effort.r} review days</small></td><td>${impact(r.extra, r.lost)}</td></tr>`).join('')}</tbody></table>
+      ${c.max ? `<div class="warn">${c.max >= 2 ? 'Your release date is a festival day in:' : 'Your release date is a slower day in:'}<br>${hitText(c)}</div>` : ''}
+      ${rows.some(r => r.effort.ling > 1) ? '<p class="info">Splitting work needs a shared glossary and TM, and one reviewer per language for consistency.</p>' : ''}`;
+  } else {
+    const S0 = I.day(v), ling = Number(lsel);
+    const rows = ids.map(rid => ({ rid, ...I.regular(rid, v, w, ling) })).sort((a, b) => b.end - a.end);
+    const last = rows[0], rd = nextWork(last.end), c = I.check(rd, ids);
+    $('pout').innerHTML = `<div class="big ${last.slip ? 'c3' : 'c0'}">Ready ${esc(fmtY(last.end))}</div><p class="lead">All ${ids.length} language${ids.length > 1 ? 's' : ''} done, starting ${esc(md(S0))}. Earliest release: <b class="nowrap">${esc(fmtY(rd))}</b>.</p>
+      <table class="t"><thead><tr><th>Language</th><th>Done</th><th>Linguists</th><th>Festival impact</th></tr></thead><tbody>${rows.map(r =>
+        `<tr><td>${lcell(r.rid)}</td><td class="d">${esc(fmt(r.end))}</td><td>${ling}<small>${r.effort.t} + ${r.effort.r} review days</small></td><td>${impact(r.slip, r.lost)}</td></tr>`).join('')}</tbody></table>
+      ${c.max ? `<div class="warn">${c.max >= 2 ? 'That release date is a festival day in:' : 'That release date is a slower day in:'}<br>${hitText(c)}</div>` : ''}`;
+  }
+}
+$('mRel').addEventListener('change', () => { $('pdate').value = '2027-11-01'; plan(); });
+$('mStart').addEventListener('change', () => { $('pdate').value = '2027-10-04'; plan(); });
+['pdate', 'pwords', 'pearly', 'pling'].forEach(id => $(id).addEventListener('input', plan));
+$('plangs').addEventListener('change', plan);
+
+/* ---------- Festival campaign ---------- */
+$('cwin').innerHTML = D.WINDOWS.map(w => `<option value="${w.id}">${esc(w.name)}</option>`).join('');
+$('cearly').value = today;
+$('assets').innerHTML = D.ASSETS.map(a => `<label class="asset"><input type="checkbox" data-a="${a.id}"><span class="n">${esc(a.name)}<span class="u">${esc(a.unit)} · live ${a.live} days before</span></span><input type="number" data-q="${a.id}" value="${a.qty}" min="1" aria-label="${esc(a.name)}: number of ${esc(a.unit)}"></label>`).join('');
+function fillLangs() {
+  const w = D.WINDOWS.find(x => x.id === $('cwin').value); const ids = Object.keys(w.regions);
+  const prev = [...document.querySelectorAll('#clangs input:checked')].map(i => i.value).filter(id => ids.includes(id));
+  const pick = prev;
+  $('clangs').innerHTML = ids.map(id => `<label><input type="checkbox" value="${id}"${pick.includes(id) ? ' checked' : ''}><span>${esc(R[id].langName.split(',')[0])}<small>${esc(R[id].name)}</small></span></label>`).join('');
+  camp();
+}
+function bar(rid, s, lo, hi) {
+  const W = hi - lo + 1, p = n => ((n - lo) / W * 100).toFixed(2) + '%', wd = (a, b) => ((b - a + 1) / W * 100).toFixed(2) + '%';
+  let bg = '';
+  for (let n = lo; n <= hi; n++) {
+    if (I.isWeekend(n)) bg += `<i class="wk" style="left:${p(n)};width:${wd(n, n)}"></i>`;
+    else if (I.capacity(rid, n) === 0 || I.usCap(n) === 0) bg += `<i class="hol" style="left:${p(n)};width:${wd(n, n)}" title="${esc(I.capacity(rid, n) === 0 ? 'India holiday' : 'US holiday')}"></i>`;
+  }
+  const segs = s.steps.map(x => `<i class="s ${x.who}" style="left:${p(x.a)};width:${wd(x.a, x.b)}" title="${esc(x.name)}: ${esc(md(x.a))}${x.a !== x.b ? ' to ' + esc(md(x.b)) : ''}"></i>`).join('');
+  return `<div class="bar" role="img" aria-label="Schedule from ${esc(md(s.handoff))} to ${esc(md(s.peak))}">${bg}${segs}<i class="lv" style="left:${p(s.live)}" title="Live"></i><i class="pk" style="left:${p(s.peak)}" title="Festival"></i></div>`;
+}
+function camp() {
+  const wid = $('cwin').value, early = $('cearly').value || today;
+  const ids = [...document.querySelectorAll('#clangs input:checked')].map(i => i.value);
+  const as = [...document.querySelectorAll('#assets input[data-a]:checked')].map(i => i.dataset.a);
+  if (!ids.length || !as.length) { $('cout').innerHTML = !ids.length ? '<div class="empty"><div class="big">Pick a festival and languages</div><p class="lead">Choose the languages for this campaign above, then tick what\'s in the campaign. You\'ll get a brief date for every asset, worked back from the festival.</p></div>' : '<div class="empty"><div class="big">Now pick your assets</div><p class="lead">Tick what\'s in the campaign and set the quantity for each, like 10 push messages or one tagline.</p></div>'; return; }
+  const qty = id => Math.max(1, Number(document.querySelector(`#assets input[data-q="${id}"]`).value) || 1);
+  const blocks = ids.map(rid => ({ rid, items: as.map(a => I.campaignAuto(wid, rid, a, qty(a), early)) }));
+  const all = blocks.flatMap(b => b.items), first = all.reduce((m, x) => x.handoff < m.handoff ? x : m, all[0]);
+  const late = all.filter(x => !x.ok), usb = all.some(x => x.usBreak), w = D.WINDOWS.find(x => x.id === wid);
+  const head = late.length ? `<div class="big c3">Too late for ${late.length} item${late.length > 1 ? 's' : ''}</div><p class="lead">Even with 4 linguists, some work can't start after ${esc(fmtY(I.day(early)))}. Cut scope, drop assets or go live closer to the festival.</p>`
+    : `<div class="big c2">First brief due ${esc(fmtY(first.handoff))}</div><p class="lead">${esc(first.asset.name)} in ${lname(blocks.find(b => b.items.includes(first)).rid)} needs the longest lead time for ${esc(w.name)}.</p>`;
+  const body = blocks.map(b => {
+    const lo = Math.min(...b.items.map(x => x.handoff)) - 1, hi = b.items[0].peak;
+    return `<div class="lang"><h3>${lname(b.rid)} <small class="soft" style="font-size:14px;font-weight:400">${esc(R[b.rid].lang)} · ${esc(R[b.rid].name)} · festival ${esc(fmt(hi))}</small></h3>${b.items.map(x =>
+      `<div class="arow"><div class="nm">${esc(x.asset.name)}<small>${x.qty} ${esc(x.qty === 1 ? x.asset.unit.replace(/s$/, '') : x.asset.unit)}${x.ling > 1 ? ` · ${x.ling} linguists` : ''}</small></div><div class="when ${x.ok ? '' : 'bad'}">${esc(fmt(x.handoff))}</div>${bar(b.rid, x, lo, hi)}
+      <div class="det">${x.steps.map(s => `${esc(s.name)} ${esc(md(s.a))}${s.a !== s.b ? '–' + esc(md(s.b)) : ''}`).join(' → ')} → live ${esc(md(x.live))}. ${esc(x.asset.flag)}</div></div>`).join('')}</div>`;
+  }).join('');
+  $('cout').innerHTML = head + `<div class="key"><span><i style="background:var(--acc)"></i>India linguists</span><span><i style="background:var(--prod)"></i>Design, studio, QA</span><span><i style="background:var(--us)"></i>US team</span><span><i class="hol" style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--peak) 45%,transparent) 0 3px,transparent 3px 6px)"></i>Holiday</span><span><i style="background:var(--off);width:3px"></i>Live</span><span><i style="background:var(--peak);width:3px"></i>Festival</span></div>` + body
+    + (usb ? '<div class="warn">Some steps fall in the US year-end break (Dec 21 to Jan 1). Brief before your team leaves.</div>' : '');
+}
+$('cwin').addEventListener('change', fillLangs); $('clangs').addEventListener('change', camp);
+$('assets').addEventListener('input', camp); $('cearly').addEventListener('input', camp);
+
+/* ---------- Check a date ---------- */
+$('kreg').innerHTML = '<option value="ALL">All regions</option>' + D.REGIONS.map(r => `<option value="${r.id}">${esc(r.langName.split(',')[0])} · ${esc(r.name)}</option>`).join('');
+function check() {
+  const v = $('kdate').value; if (!v) { $('kout').innerHTML = '<div class="empty"><div class="big">Pick a date</div><p class="lead">Choose any day in 2027 to see which festivals it lands on, region by region.</p></div>'; return; }
+  const n = I.day(v), sel = $('kreg').value, list = sel === 'ALL' ? D.REGIONS.map(r => r.id) : [sel], c = I.check(n, list);
+  const items = [
+    ...c.hits.sort((a, b) => b.lv - a.lv).map(h => `<tr><td><span class="pill l${h.lv}">${esc(I.LNAME[h.lv])}</span></td><td>${lcell(h.rid)}</td><td>${esc(h.win.name)}<small>${esc(h.note)}</small></td></tr>`),
+    ...c.soon.map(s => `<tr><td><span class="pill l0">Soon</span></td><td>${lcell(s.rid)}</td><td>${esc(s.win.name)} in ${s.k} day${s.k > 1 ? 's' : ''}<small>Translators there will be wrapping up work</small></td></tr>`)
+  ].join('');
+  const notes = [c.sale && 'Inside the typical festive e-commerce sale season.', c.us && 'US federal holiday: approvals may be slow.', c.weekend && 'This is a weekend.'].filter(Boolean);
+  $('kout').innerHTML = `<div class="big c${c.max}">${c.max ? esc(I.RISK[c.max]) + ' risk' : 'Clear'}</div><p class="lead">${esc(fmtY(n))}${c.max ? '' : ': no festival windows on this day in ' + (sel === 'ALL' ? 'any region' : esc(R[sel].name))}.</p>
+    ${items ? `<table class="t"><tbody>${items}</tbody></table>` : ''}${notes.length ? `<p class="info">${notes.map(esc).join(' ')}</p>` : ''}`;
+}
+$('kdate').addEventListener('input', check); $('kreg').addEventListener('change', check);
+
+/* ---------- Launch risk brief (asks Claude) ---------- */
+const ADEF = [];
+$('ailangs').innerHTML = D.REGIONS.map(r => `<label><input type="checkbox" value="${r.id}"${ADEF.includes(r.id) ? ' checked' : ''}><span>${esc(r.langName.split(',')[0])}<small>${esc(r.name)}</small></span></label>`).join('');
+let sample = null, aiBusy = null;
+function briefData() {
+  const v = $('aidate').value, n = I.day(v), w = Math.max(100, Number($('aiwords').value) || 0);
+  const ids = [...document.querySelectorAll('#ailangs input:checked')].map(i => i.value);
+  const langs = ids.map(rid => {
+    const r = R[rid], near = [];
+    for (const win of D.WINDOWS) for (const x of I.runs(rid, win)) if (x.b >= n - 14 && x.a <= n + 14)
+      near.push({ festival: win.name, from: I.iso(x.a), to: I.iso(x.b), layer: I.LNAME[x.lv], note: x.note });
+    const h = I.at(rid, n), b = I.backwardAuto(rid, v, w, today);
+    return { language: `${r.langName.split(',')[0]} (${r.lang})`, region: r.name,
+      onLaunchDay: h ? { festival: h.win.name, layer: I.LNAME[h.lv], note: h.note } : null,
+      festivalsWithin14Days: near, translation: { words: w, latestStart: I.iso(b.start), linguistsNeeded: b.effort.ling, possibleFromToday: b.ok, extraWorkingDaysFromFestivals: b.extra, causes: causes(b.lost) } };
+  });
+  const c = I.check(n, ids);
+  return { product: $('aiwhat').value.slice(0, 140), launchDate: v, launchWeekday: fmt(n, { weekday: 'long' }), today, languages: langs,
+    insideFestiveSaleSeason: c.sale, usFederalHoliday: c.us, layerMeaning: { Off: 'most people celebrating', 'Offices closed': 'government and banks shut, some companies too', Slower: 'many travel home, half speed', 'Note only': 'context, no capacity effect' } };
+}
+async function writeBrief() {
+  if (!sample || aiBusy) return;
+  const data = briefData();
+  if (!data.languages.length) { $('aiout').innerHTML = '<p class="soft">Pick at least one language.</p>'; return; }
+  $('aigo').disabled = true; $('aiout').innerHTML = '<p class="soft">Claude is writing the brief…</p>';
+  aiBusy = new AbortController();
+  const prompt = `You are a localization program manager writing a short India launch risk brief for a US product team.
+Use ONLY the JSON data below. Never invent festivals, dates, numbers or holidays. Copy dates exactly as given (YYYY-MM-DD), and write them as e.g. "Oct 28".
+Write in short, plain sentences. No em dashes. No hype.
+Return only JSON with this shape:
+{"verdict":"go"|"caution"|"move","headline":"the main finding, max 12 words","summary":"2 sentences","languages":[{"language":"","risk":"high"|"medium"|"low"|"none","why":"one sentence","action":"one sentence"}],"deadlines":[{"what":"","date":"YYYY-MM-DD"}],"nextSteps":["3 short items"]}
+Verdict guide: "move" if the launch day is an Off day in any language, "caution" if it is an Offices closed or Slower day or a festival is within 3 days, else "go".
+DATA:
+${JSON.stringify(data)}`;
+  try {
+    const r = await sample.json(prompt, { signal: aiBusy.signal, modelTier: 'default' });
+    renderBrief(r, data);
+  } catch (e) {
+    $('aiout').innerHTML = `<p class="soft">${e && e.code === 'rate_limited' ? 'Too many requests. Try again in a minute.' : e && e.code === 'not_granted' ? 'The brief needs permission to ask Claude.' : 'The brief could not be written this time. Try again.'}</p>`;
+  } finally { $('aigo').disabled = false; aiBusy = null; }
+}
+function renderBrief(r, data) {
+  const vd = ['go', 'caution', 'move'].includes(r && r.verdict) ? r.verdict : 'caution';
+  const vlabel = { go: 'Go', caution: 'Go with care', move: 'Consider moving' }[vd];
+  const ds = d => { try { return /^\d{4}-\d{2}-\d{2}$/.test(d) ? fmt(I.day(d)) : String(d); } catch (e) { return String(d); } };
+  const L = Array.isArray(r.languages) ? r.languages : [], DL = Array.isArray(r.deadlines) ? r.deadlines : [], NS = Array.isArray(r.nextSteps) ? r.nextSteps : [];
+  const rk = { high: 'l3', medium: 'l2', low: 'l1', none: 'l0' };
+  $('aiout').innerHTML = `<div class="brief"><span class="vp ${vd}">${esc(vlabel)}</span>
+    <div class="big" style="margin-top:8px">${esc(r.headline || '')}</div>
+    <p class="lead">${esc(r.summary || '')}</p>
+    <p class="soft" style="font-size:14px;margin:6px 0 0">${esc(data.product)} · launch ${esc(fmtY(I.day(data.launchDate)))}</p>
+    <table class="t"><thead><tr><th>Language</th><th>Risk</th><th>Why and what to do</th></tr></thead><tbody>${L.map(x =>
+      `<tr><td>${esc(x.language || '')}</td><td><span class="pill ${rk[x.risk] || 'l0'}">${esc(x.risk || '')}</span></td><td>${esc(x.why || '')}<small>${esc(x.action || '')}</small></td></tr>`).join('')}</tbody></table>
+    ${DL.length ? `<h3>Deadlines</h3><ul>${DL.map(d => `<li><b class="nowrap">${esc(ds(d.date))}</b> · ${esc(d.what || '')}</li>`).join('')}</ul>` : ''}
+    ${NS.length ? `<h3>Next steps</h3><ul>${NS.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    <div class="btns"><button class="btn ghost" id="aicopy">Copy brief</button></div>
+    <p class="info">Prototype. Written by Claude from this planner's data; check dates against the official sources below.</p></div>`;
+  const text = [`India launch risk brief: ${data.product}`, `Launch: ${fmtY(I.day(data.launchDate))} · ${vlabel}`, '', r.headline || '', r.summary || '', '',
+    ...L.map(x => `${x.language}: ${x.risk} risk. ${x.why} ${x.action}`), '', 'Deadlines', ...DL.map(d => `- ${ds(d.date)}: ${d.what}`), '', 'Next steps', ...NS.map(x => `- ${x}`), '', 'Prototype. Check dates against official sources.'].join('\n');
+  $('aicopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); $('aicopy').textContent = 'Copied'; } catch (e) { $('aicopy').textContent = 'Copy blocked here'; } });
+}
+$('aigo').addEventListener('click', writeBrief);
+if (window.claude && window.claude.use) window.claude.use('sample').then(sm => { if (sm) { sample = sm; $('tabAI').hidden = false; } }).catch(() => {});
+
+/* ---------- Calendar and festival list ---------- */
+$('chips').innerHTML = [`<button class="chip" data-r="ALL">All regions</button>`, ...D.REGIONS.map(r => `<button class="chip" data-r="${r.id}">${esc(r.name)}<small>${esc(r.lang)}</small></button>`)].join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { region = b.dataset.r; drawCal(); } });
+function segsFor(w) {
+  if (region !== 'ALL') return I.runs(region, w).map(x => ({ ...x, tip: x.note }));
+  const days = new Map();
+  for (const rid of Object.keys(w.regions)) for (const x of I.runs(rid, w)) for (let n = x.a; n <= x.b; n++) {
+    const c = days.get(n) || { lv: -1, rs: [] }; c.lv = Math.max(c.lv, x.lv); c.rs.push(R[rid].name); days.set(n, c);
+  }
+  const out = [];
+  for (const n of [...days.keys()].sort((a, b) => a - b)) { const c = days.get(n), l = out[out.length - 1];
+    if (l && l.b === n - 1 && l.lv === c.lv) l.b = n; else out.push({ a: n, b: n, lv: c.lv, rs: c.rs }); }
+  return out.map(s => ({ ...s, tip: `${I.LNAME[s.lv]}: ${[...new Set(s.rs)].join(', ')}` }));
+}
+function drawCal() {
+  for (const c of document.querySelectorAll('.chip')) c.setAttribute('aria-pressed', String(c.dataset.r === region));
+  $('rinfo').innerHTML = region === 'ALL' ? 'Showing the highest layer across all regions. Pick a region for its own dates.' : `${esc(R[region].langName)} (${esc(R[region].lang)}) · ${R[region].iso.map(esc).join(', ')} · dates from ${esc(R[region].level.toLowerCase())}`;
+  $('caltitle').innerHTML = region === 'ALL' ? 'The 2027 <em>festival calendar</em>' : `2027 festival calendar: <em>${esc(R[region].name)}</em>`;
+  $('exreg').textContent = region === 'ALL' ? 'all regions' : R[region].name;
+  const months = Array.from({ length: 12 }, (_, m) => I.day(`2027-${String(m + 1).padStart(2, '0')}-01`));
+  const ml = months.map(n => `<i class="ml" style="left:${pct(n)}"></i>`).join('');
+  const sa = I.day(D.SALE[0]), sb = I.day(D.SALE[1]);
+  let h = `<div class="gr"><div></div><div class="months">${months.map(n => `<span style="left:calc(${pct(n)} + 4px)">${fmt(n, { month: 'short' })}</span>`).join('')}</div></div>`;
+  h += `<div class="gr"><div class="gn soft" style="cursor:default">Sale season</div><div class="track">${ml}<i class="sale" style="left:${pct(sa)};width:calc(${pct(sb + 1)} - ${pct(sa)})" title="Typical festive e-commerce sale season. A pattern, not announced dates."></i></div></div>`;
+  h += D.WINDOWS.map(w => { const s = segsFor(w);
+    return `<div class="gr"><button class="gn${s.length ? '' : ' off'}" data-w="${w.id}">${esc(w.name)}</button><div class="track">${ml}${s.map(x => `<i class="seg2 l${x.lv}" style="left:${pct(x.a)};width:calc(${pct(x.b + 1)} - ${pct(x.a)})" title="${esc(w.name)} · ${esc(span(x.a, x.b))} · ${esc(x.tip)}"></i>`).join('')}</div></div>`; }).join('');
+  $('grid').innerHTML = h;
+  drawList();
+}
+const ICON = {"pongal": "i-pot", "eid": "i-crescent", "holi": "i-holi", "ugadi": "i-leaf", "newyear": "i-leaf", "bakrid": "i-crescent", "ganesh": "i-modak", "onam": "i-pookalam", "navratri": "i-dandiya", "diwali": "i-diya", "chhath": "i-sun", "christmas": "i-lantern"};
+function drawList() {
+  const ws = D.WINDOWS.filter(w => region === 'ALL' || w.regions[region]);
+  $('flist').innerHTML = `<div class="hd"><span>Festival</span><span>When</span><span>Impact</span><span>Languages</span><span></span></div>` + ws.map(w => {
+    const rs = region === 'ALL' ? Object.keys(w.regions) : [region];
+    const layers = rs.flatMap(rid => I.runs(rid, w).map(x => ({ ...x, rid }))).sort((a, b) => a.a - b.a || b.lv - a.lv);
+    const max = layers.reduce((m, x) => Math.max(m, x.lv), 0);
+    const lo = Math.min(...layers.map(x => x.a)), hi = Math.max(...layers.map(x => x.b));
+    const peaks = Object.keys(w.regions).map(rid => ({ rid, n: I.peakOf(w.id, rid) }));
+    const uniq = [...new Set(peaks.map(p => p.n))].sort((a, b) => a - b);
+    const vary = uniq.length > 1 ? uniq.map(n => `${md(n)} in ${peaks.filter(p => p.n === n).map(p => R[p.rid].name).join(', ')}`).join('; ') : '';
+    const lrid = region === 'ALL' ? Object.keys(w.regions)[0] : region, pk = I.peakOf(w.id, lrid);
+    const langs = [...new Set(rs.map(rid => R[rid].lang))];
+    const greets = Object.entries(w.greet).filter(([l]) => region === 'ALL' || l === R[region].lang);
+    return `<details id="f-${w.id}"><summary><span class="fn">${esc(w.name)}<small>${esc(w.aka)}${w.moon ? ' · moon-dependent' : ''}</small></span><span class="dt nowrap">${esc(lo === hi ? md(lo) : md(lo) + ' – ' + md(hi))}</span><span class="pl"><span class="pill l${max}">${esc(I.LNAME[max])}</span></span><span class="lg soft" style="font-size:14px">${langs.map(esc).join(', ')}</span></summary>
+      <div class="body"><div><h4>Day by day${region === 'ALL' ? ' (all regions)' : ''}</h4><ul class="lay">${layers.map(x => `<li><span><span class="pill l${x.lv}">${esc(I.LNAME[x.lv])}</span></span><span><b class="nowrap">${esc(span(x.a, x.b))}</b> <span class="w">${region === 'ALL' ? esc(R[x.rid].name) + ': ' : ''}${esc(x.note)}</span></span></li>`).join('')}</ul>
+        <p style="margin:10px 0 0"><button class="linky" data-camp="${w.id}">Plan a campaign for ${esc(w.name)}</button></p></div>
+      <div>${vary ? `<h4>Date differs by region</h4><div>${esc(vary)}</div>` : ''}
+        ${pk != null ? `<h4>Native dates (${esc(R[lrid].name)})</h4><div>${saka ? `Saka: ${esc(saka.format(dt(pk)))}<br>` : ''}<span class="greet" lang="${esc(R[lrid].lang)}" style="font-size:16px">${esc(local(pk, R[lrid].lang))}</span></div>` : ''}
+        ${greets.length ? `<h4>Greetings</h4>${greets.map(([l, g]) => `<div class="greet" lang="${esc(l)}" dir="${l.startsWith('ur') ? 'rtl' : 'ltr'}">${esc(g)}<small dir="ltr">${esc(l)}</small></div>`).join('')}` : ''}
+        <h4>Source</h4><div class="soft" style="font-size:14px">${esc(D.SOURCES[R[lrid].src].name)}${w.id === 'navratri' ? '; Navratri start: Drik Panchang (unofficial)' : ''}</div></div></div></details>`;
+  }).join('');
+}
+$('grid').addEventListener('click', e => { const b = e.target.closest('.gn[data-w]'); if (!b) return; const d = $('f-' + b.dataset.w); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } });
+$('flist').addEventListener('click', e => { const b = e.target.closest('[data-camp]'); if (!b) return;
+  $('cwin').value = b.dataset.camp; fillLangs(); document.querySelector('.tab[data-t=camp]').click(); document.querySelector('.planner').scrollIntoView({ behavior: 'smooth' }); });
+
+/* ---------- Export ---------- */
+$('srcs').innerHTML = Object.values(D.SOURCES).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('');
+let dl = null;
+const rids = () => region === 'ALL' ? D.REGIONS.map(r => r.id) : [region];
+$('cpics').addEventListener('click', async () => {
+  const t = I.ics(rids()); $('icsbox').hidden = false; $('icsbox').value = t;
+  try { await navigator.clipboard.writeText(t); $('exmsg').textContent = 'Copied. Save it as a .ics file, or paste it into a calendar import.'; }
+  catch (e) { $('exmsg').textContent = 'Copy was blocked here. Select the text below and copy it.'; $('icsbox').select(); }
+});
+async function save(filename, data) {
+  if (!dl) { const type = filename.endsWith('.ics') ? 'text/calendar' : 'application/json';
+    const u = URL.createObjectURL(new Blob([data], { type: type + ';charset=utf-8' })), a = document.createElement('a');
+    a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1500);
+    $('exmsg').textContent = `Downloaded ${filename}.`; return; }
+  try { await dl.save({ filename, data }); $('exmsg').textContent = `Saved ${filename}.`; }
+  catch (e) { $('exmsg').textContent = e && e.code === 'declined' ? 'Download cancelled.' : 'Download is not available here. Use Copy instead.'; }
+}
+$('dlics').addEventListener('click', () => save(`vizhaa-india-l10n-2027-${region === 'ALL' ? 'all' : region.toLowerCase()}.ics`, I.ics(rids())));
+$('dljson').addEventListener('click', () => save('vizhaa-india-l10n-2027.json', JSON.stringify({ name: 'Vizhaa India L10n holiday dataset 2027', creator: 'Kavikuil Sarojini Elangovan', creatorUrl: 'https://www.linkedin.com/in/kavikuilsarojinie/', copyright: '© 2026 Kavikuil Sarojini Elangovan', license: 'CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: Kavikuil Sarojini Elangovan / vizhaa.app', prototype: true, verified: D.VERIFIED,
+  layers: { p: 'off (peak)', o: 'offices closed', t: 'slower (travel / prep)', g: 'note only unless switched on' }, sources: D.SOURCES, regions: D.REGIONS,
+  windows: D.WINDOWS.map(w => ({ ...w, regions: Object.fromEntries(Object.entries(w.regions).map(([k, v]) => [k, v.map(([a, b, l, note]) => ({ start: a, end: b, layer: l, note }))])) })),
+  publicHolidays: { national: D.NATIONAL, extra: D.EXTRA }, campaignAssets: D.ASSETS }, null, 2)));
+if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { if (d) { dl = d; $('dlics').hidden = false; $('dljson').hidden = false; } }).catch(() => {});
+
+/* ---------- Animated header heatmap (real data) ---------- */
+{
+  const cv = $('heat'), ctx = cv.getContext('2d'), rows = D.REGIONS;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COL = { 1: '#9a7420', 2: '#f5a524', 3: '#e5484d' };
+  let W = 0, H = 0, t0 = performance.now(), raf = 0;
+  const lv = rows.map(r => Array.from({ length: YN }, (_, d) => { const h = I.at(r.id, Y0 + d); return h ? h.lv : (I.closures[r.id].has(Y0 + d) ? 2 : 0); }));
+  function size() { const dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function frame(now) {
+    const narrow = W < 420, LW = narrow ? 62 : 72, top = 20, pad = 22, gw = W - LW - 10, rh = (H - top - pad) / rows.length, cw = gw / YN;
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace'; ctx.textBaseline = 'middle';
+    for (let m = 0; m < 12; m++) { const d = I.day(`2027-${String(m + 1).padStart(2, '0')}-01`) - Y0, x = LW + d * cw;
+      ctx.fillStyle = '#1c2740'; ctx.fillRect(x, top - 4, 1, H - top - pad + 4);
+      if (m % 2 === 0) { ctx.fillStyle = '#5f6f88'; ctx.fillText(fmt(Y0 + d, { month: 'short' }).toUpperCase(), x + 3, 10); } }
+    const p = reduce ? 1 : ((now - t0) % 9000) / 7500, sx = LW + Math.min(1, p) * gw;
+    rows.forEach((r, i) => {
+      const y = top + i * rh, ch = Math.max(2, rh - 3);
+      ctx.fillStyle = '#7d8ca5'; ctx.fillText(r.id === 'DL' ? 'hi-IN·DL' : r.id === 'BU' ? 'hi-IN·BR' : r.lang, 8, y + ch / 2);
+      ctx.fillStyle = '#152038'; ctx.fillRect(LW, y, gw, ch);
+      for (let d = 0; d < YN; d++) { const v = lv[i][d]; if (!v) continue; const x = LW + d * cw; if (x > sx) break;
+        const near = Math.max(0, 1 - (sx - x) / 50);
+        ctx.globalAlpha = 0.6 + 0.4 * near; ctx.fillStyle = COL[v]; ctx.fillRect(x, y, Math.max(1.5, cw - 0.3), ch);
+        if (near > 0.2) { ctx.globalAlpha = near * 0.35; ctx.fillRect(x - 1, y - 1, Math.max(1.5, cw) + 2, ch + 2); } }
+      ctx.globalAlpha = 1;
+    });
+    if (!reduce && p <= 1) { const g = ctx.createLinearGradient(sx - 36, 0, sx, 0); g.addColorStop(0, 'rgba(121,168,255,0)'); g.addColorStop(1, 'rgba(121,168,255,.28)');
+      ctx.fillStyle = g; ctx.fillRect(sx - 36, top - 4, 36, H - top - pad + 4); ctx.fillStyle = '#79a8ff'; ctx.fillRect(sx, top - 4, 1.5, H - top - pad + 4);
+      const label = fmt(Y0 + Math.min(YN - 1, Math.floor(Math.min(1, p) * YN)), { month: 'short', day: 'numeric' }); ctx.fillStyle = '#79a8ff'; ctx.fillText(label, Math.max(LW, Math.min(sx - 20, W - 50)), H - 10); }
+    if (!reduce) raf = requestAnimationFrame(frame);
+  }
+  const heatRO = new ResizeObserver(() => { size(); if (reduce) frame(0); });
+  heatRO.observe(cv);
+  document.addEventListener('visibilitychange', () => { if (reduce) return; if (document.hidden) cancelAnimationFrame(raf); else { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } });
+  if (!reduce) raf = requestAnimationFrame(frame);
+}
+
+function refresh() { plan(); camp(); check(); drawCal(); }
+fillLangs(); plan(); check(); drawCal();
+}
+</script>
+</body>
+</html>
