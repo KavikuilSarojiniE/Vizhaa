@@ -30,6 +30,9 @@
   const usSet = new Set(DATA.US.map(day));
   const at = (rid, n) => index[rid].get(n) || null;
 
+  // Most linguists the planner will assign to one language
+  const MAXL = 20;
+
   // Linguist capacity in a region on a day: 0, 0.5 or 1
   function capacity(rid, n) {
     if (isWeekend(n) || closures[rid].has(n)) return 0;
@@ -52,8 +55,10 @@
   function effort(words, ling = 1) {
     const base = Math.max(1, Math.ceil(words / 2000));
     const t = Math.max(1, Math.ceil(words / (2000 * ling)));
-    const r = Math.max(1, Math.ceil(base * 0.3));
-    return { t, r, total: t + r, ling };
+    // One reviewer for every 5 translators, so review time shrinks as the team grows
+    const rev = Math.max(1, Math.ceil(ling / 5));
+    const r = Math.max(1, Math.ceil(base * 0.3 / rev));
+    return { t, r, total: t + r, ling, rev };
   }
   function finish(rid, start, need, aware) {
     let cum = 0, n = start;
@@ -71,11 +76,11 @@
     const start = latest(true), base = latest(false);
     return { effort: e, start, baseStart: base, extra: workdays(start, base), lost: lostBetween(rid, start, deadline), deadline };
   }
-  // Fewest linguists (up to 6) that let work start on or after the earliest possible start
+  // Fewest linguists (up to MAXL) that let work start on or after the earliest possible start
   function backwardAuto(rid, releaseIso, words, earliestIso) {
     const e = day(earliestIso);
-    for (let ling = 1; ling <= 6; ling++) { const b = backward(rid, releaseIso, words, ling); if (b.start >= e) return { ...b, ok: true }; }
-    return { ...backward(rid, releaseIso, words, 6), ok: false };
+    for (let ling = 1; ling <= MAXL; ling++) { const b = backward(rid, releaseIso, words, ling); if (b.start >= e) return { ...b, ok: true }; }
+    return { ...backward(rid, releaseIso, words, MAXL), ok: false };
   }
 
   // B. Festival campaign, quantity based, scheduled backward from go-live
@@ -106,8 +111,8 @@
   }
   function campaignAuto(wid, rid, assetId, qty, earliestIso) {
     const e = day(earliestIso);
-    for (let ling = 1; ling <= 4; ling++) { const c = campaignAsset(wid, rid, assetId, qty, ling); if (!c || c.handoff >= e) return c && { ...c, ok: true }; }
-    return { ...campaignAsset(wid, rid, assetId, qty, 4), ok: false };
+    for (let ling = 1; ling <= MAXL; ling++) { const c = campaignAsset(wid, rid, assetId, qty, ling); if (!c || c.handoff >= e) return c && { ...c, ok: true }; }
+    return { ...campaignAsset(wid, rid, assetId, qty, MAXL), ok: false };
   }
 
   // Check a date
@@ -151,5 +156,5 @@
     return L.join('\r\n') + '\r\n';
   }
 
-  root.IFP = { day, iso, dow, isWeekend, at, capacity, usCap, regular, backward, backwardAuto, campaignAsset, campaignAuto, check, runs, ics, peakOf, effort, setOpt, opts, LNAME, RISK, closures };
+  root.IFP = { MAXL, day, iso, dow, isWeekend, at, capacity, usCap, regular, backward, backwardAuto, campaignAsset, campaignAuto, check, runs, ics, peakOf, effort, setOpt, opts, LNAME, RISK, closures };
 })(typeof window !== 'undefined' ? window : globalThis);
