@@ -15,6 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vizhaa.app/og-image.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://vizhaa.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b1220'/%3E%3Crect x='21' y='35' width='14' height='14' rx='3.5' fill='%23f5a524'/%3E%3Crect x='39' y='35' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='57' y='35' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='75' y='35' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='93' y='35' width='14' height='14' rx='3.5' fill='%23f5a524'/%3E%3Crect x='21' y='53' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='39' y='53' width='14' height='14' rx='3.5' fill='%23f08a34'/%3E%3Crect x='57' y='53' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='75' y='53' width='14' height='14' rx='3.5' fill='%23f08a34'/%3E%3Crect x='93' y='53' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='21' y='71' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='39' y='71' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='57' y='71' width='14' height='14' rx='3.5' fill='%23e5484d'/%3E%3Crect x='75' y='71' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3Crect x='93' y='71' width='14' height='14' rx='3.5' fill='%231f2b44'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -380,12 +381,13 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   <div class="wrap agrid">
     <div>
       <div class="eyebrow">05 / creator</div>
-      <h2>Made by <em>Kavikuil</em></h2>
+      <h2>Built by <em>Kavikuil</em></h2>
+      <img class="aphoto" src="kavikuil.jpg" width="240" height="240" alt="Kavikuil Sarojini Elangovan">
     </div>
     <div>
-      <p class="alead">I'm Kavikuil Sarojini Elangovan, a Localization Manager based in San Francisco. I've worked on internationalization at Meta and iOS localization at Apple, and I contribute to Unicode CLDR, the locale data behind much of the world's software.</p>
-      <p>Vizhaa grew out of a gap I kept seeing: global teams plan India as one market. In reality, Pongal, Onam, Durga Puja and Diwali fall on different days across states, and each one takes linguists offline for a different stretch. Vizhaa turns official holiday lists into planning data, so teams can see the impact language by language, well before it reaches a deadline.</p>
-      <p>Tamil is my first language, and I also speak Hindi and English. If you plan localization for India, I'd love to hear how Vizhaa could work for your team.</p>
+      <p class="alead">I'm Kavikuil Sarojini Elangovan, a Localization Manager in San Francisco. I've worked on internationalization at Meta and iOS localization at Apple, and I contribute to Unicode CLDR.</p>
+      <p>I built Vizhaa because global teams often plan India as one market, while each state celebrates on its own calendar. Vizhaa turns official holiday lists into planning data, language by language.</p>
+      <p>If you plan localization for India, I'd love to hear from you.</p>
       <div class="btns"><a class="btn" href="https://www.linkedin.com/in/kavikuilsarojinie/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
     </div>
   </div>
@@ -521,6 +523,13 @@ footer{padding:28px max(5vw,20px);font-size:15px}
 .fgrid a{color:inherit}
 @media(max-width:760px){.about .agrid,.fgrid{grid-template-columns:1fr}}
 
+.about .aphoto{display:block;width:180px;height:180px;border-radius:50%;object-fit:cover;margin:28px 0 0;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--acc),0 12px 30px rgba(15,23,42,.15)}
+@media(max-width:760px){.about .aphoto{width:140px;height:140px}}
+.about .agrid{grid-template-columns:minmax(260px,1fr) 1.5fr!important;align-items:center!important;gap:32px 72px!important}
+.about .aphoto{width:300px!important;height:300px!important;margin:28px 0 0!important}
+.about .alead{font-size:21px!important;line-height:1.5}
+.about p{font-size:17px;line-height:1.65}
+@media(max-width:760px){.about .agrid{grid-template-columns:1fr!important}.about .aphoto{width:220px!important;height:220px!important}.about .alead{font-size:18px!important}.about p{font-size:16px}}
 </style>
 <script src="data.js"></script>
 <script src="logic.js"></script>
@@ -837,5 +846,6 @@ function refresh() { plan(); camp(); check(); drawCal(); }
 fillLangs(); plan(); check(); drawCal();
 }
 </script>
+<script data-goatcounter="https://kavikuil.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
